@@ -10,42 +10,63 @@
 <div class="row g-4 mb-4">
 
     <div class="col-md-3">
-        <div class="card summary-card shadow-sm">
+        <div class="card shadow-sm p-3">
             <small>Total Revenue</small>
             <h3 class="text-primary fw-bold">
-                Rp {{ number_format($summary['revenue'],0,',','.') }}
+                -
             </h3>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card summary-card shadow-sm">
+        <div class="card shadow-sm p-3">
             <small>Total Pengunjung</small>
             <h3 class="text-success fw-bold">
-                {{ $summary['pengunjung'] }}
+                -
             </h3>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card summary-card shadow-sm">
+        <div class="card shadow-sm p-3">
             <small>Total Transaksi</small>
             <h3 class="fw-bold text-purple">
-                {{ $summary['transaksi'] }}
+                -
             </h3>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card summary-card shadow-sm">
+        <div class="card shadow-sm p-3">
             <small>Pending</small>
             <h3 class="fw-bold text-danger">
-                {{ $summary['pending'] }}
+                -
             </h3>
         </div>
     </div>
 
 </div>
+
+
+{{-- ================= GRAFIK ================= --}}
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4 border-0 rounded-4">
+            <h5 class="fw-bold mb-3">Tren Revenue & Pengunjung Harian</h5>
+            <div id="revenueChart"></div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4 border-0 rounded-4">
+            <h5 class="fw-bold mb-3">Metode Pembayaran</h5>
+            <div id="paymentChart"></div>
+        </div>
+    </div>
+
+</div>
+
 
 {{-- ================= TABEL ================= --}}
 <div class="card shadow-sm p-4 border-0 rounded-4">
@@ -71,55 +92,91 @@
                     <th>Status</th>
                 </tr>
             </thead>
+
             <tbody>
-                @foreach($transactions as $trx)
-                <tr class="table-row-hover">
-                    <td class="fw-semibold">{{ $trx['kode'] }}</td>
-                    <td>{{ $trx['tanggal'] }}</td>
 
-                    <td>
-                        <div class="fw-semibold">{{ $trx['customer'] }}</div>
+                <tr>
+                    <td colspan="9" class="text-center text-muted py-4">
+                        Belum ada data transaksi
                     </td>
-
-                    <td>
-                        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
-                            {{ $trx['lokasi'] }}
-                        </span>
-                    </td>
-
-                    <td>{{ $trx['tiket'] }}</td>
-
-                    <td>
-                        <div class="jumlah-badge">
-                            {{ $trx['jumlah'] }}
-                        </div>
-                    </td>
-
-                    <td>{{ $trx['pembayaran'] }}</td>
-
-                    <td class="fw-bold">
-                        Rp {{ number_format($trx['total'],0,',','.') }}
-                    </td>
-
-                    <td>
-                        @if($trx['status'] == 'Selesai')
-                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
-                                ✓ Selesai
-                            </span>
-                        @else
-                            <span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill">
-                                Pending
-                            </span>
-                        @endif
-                    </td>
-
                 </tr>
-                @endforeach
+
             </tbody>
+
         </table>
     </div>
 
 </div>
 
 </div>
+
+
+{{-- ================= SCRIPT GRAFIK ================= --}}
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // LINE CHART
+    var options = {
+        chart: {
+            type: 'line',
+            height: 300
+        },
+
+        series: [
+            {
+                name: 'Revenue',
+                data: [700000,300000,700000,850000,250000,500000,300000,400000,450000,200000,350000,300000,250000,300000,200000]
+            },
+            {
+                name: 'Visitors',
+                data: [7,3,4,8,2,3,5,3,2,1,3,4,2,3,4]
+            }
+        ],
+
+        xaxis: {
+            categories: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        }
+    };
+
+    var chart = new ApexCharts(
+        document.querySelector("#revenueChart"),
+        options
+    );
+
+    chart.render();
+
+
+    // PIE CHART
+    var paymentOptions = {
+
+        chart: {
+            type: 'pie',
+            height: 300
+        },
+
+        labels: [
+            'QRIS',
+            'Transfer Bank',
+            'E-Wallet'
+        ],
+
+        series: [32,31,13]
+
+    };
+
+    var paymentChart = new ApexCharts(
+        document.querySelector("#paymentChart"),
+        paymentOptions
+    );
+
+    paymentChart.render();
+
+});
+
+</script>
+
 @endsection

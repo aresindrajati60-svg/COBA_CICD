@@ -8,15 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, $role): Response
+    public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        // Cek apakah sudah login
+        // cek apakah sudah login
         if (!auth()->check()) {
             return redirect()->route('login');
-        }
-
-        // Cek role
-        if (auth()->user()->role !== $role) {
+        }       
+        // cek apakah role user termasuk yang diizinkan
+        if (!in_array(auth()->user()->role, $roles)) {
             abort(403, 'Akses ditolak');
         }
 

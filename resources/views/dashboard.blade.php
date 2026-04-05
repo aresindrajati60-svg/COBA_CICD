@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h4 class="fw-bold">Selamat Datang, Rizal Jamali!</h4>
+<h4 class="fw-bold">Selamat Datang, Anesty Af!</h4>
 <p class="text-muted">Dashboard Sistem Informasi Destinasi Wisata CIAYUMAJAKUNING!</p>
 
 <div class="row mt-4">
@@ -14,8 +14,8 @@
                 <div class="d-flex justify-content-between">
                     <div>
                         <small>Total Destinasi Wisata</small>
-                        <h4 class="fw-bold">100</h4>
-                        <small class="text-success">+12 dari bulan lalu</small>
+                        <h4 class="fw-bold"></h4>
+                        <small class="text-success"></small>
                     </div>
                     <i class="bi bi-geo-alt fs-3 text-primary"></i>
                 </div>
@@ -30,8 +30,8 @@
                 <div class="d-flex justify-content-between">
                     <div>
                         <small>Total Pengguna</small>
-                        <h4 class="fw-bold">8,543</h4>
-                        <small class="text-success">+234 dari bulan lalu</small>
+                        <h4 class="fw-bold"></h4>
+                        <small class="text-success"></small>
                     </div>
                     <i class="bi bi-people fs-3 text-success"></i>
                 </div>
@@ -46,8 +46,8 @@
                 <div class="d-flex justify-content-between">
                     <div>
                         <small>Transaksi Bulan Ini</small>
-                        <h4 class="fw-bold">2,341</h4>
-                        <small class="text-success">+18% dari bulan lalu</small>
+                        <h4 class="fw-bold"></h4>
+                        <small class="text-success"></small>
                     </div>
                     <i class="bi bi-cart fs-3 text-danger"></i>
                 </div>
@@ -62,8 +62,8 @@
                 <div class="d-flex justify-content-between">
                     <div>
                         <small>Pendapatan</small>
-                        <h4 class="fw-bold">Rp 125.4 Jt</h4>
-                        <small class="text-success">+15% dari bulan lalu</small>
+                        <h4 class="fw-bold">Rp </h4>
+                        <small class="text-success"></small>
                     </div>
                     <i class="bi bi-currency-dollar fs-3 text-warning"></i>
                 </div>

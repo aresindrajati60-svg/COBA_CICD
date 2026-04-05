@@ -91,9 +91,9 @@
                         <label>Role *</label>
                         <select name="role" class="form-select rounded-3" required>
                             <option value="">-- Pilih Role --</option>
-                            <option value="admin" {{ old('role')=='admin'?'selected':'' }}>Admin Wisata</option>
-                            <option value="editor" {{ old('role')=='editor'?'selected':'' }}>Editor</option>
-                            <option value="user" {{ old('role')=='user'?'selected':'' }}>User</option>
+                            <option value="super admin" {{ old('role')=='super admin'?'selected':'' }}>Super Admin</option>
+                            <option value="admin" {{ old('role')=='admin'?'selected':'' }}>Admin</option>
+                        
                         </select>
                     </div>
 

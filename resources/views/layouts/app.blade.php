@@ -10,133 +10,164 @@
 
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
     <style>
         body {
             background-color: #f4f6f9;
+            margin: 0;
         }
 
         .sidebar {
             width: 250px;
-            min-height: 100vh;
+            height: 100vh;
             background: linear-gradient(180deg, #1f6fb2, #2f86d6);
             color: white;
             position: fixed;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 15px;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 0;
+        }
+
+        .sidebar-logo img {
+            max-width: 200px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar-menu {
+            flex: 1;
         }
 
         .sidebar a {
             color: white;
             text-decoration: none;
-            padding: 12px 20px;
-            display: block;
-            border-radius: 8px;
-            margin: 5px 10px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            transition: 0.3s;
+            font-weight: 500;
         }
 
         .sidebar a:hover {
             background-color: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .sidebar a.active {
+            background-color: rgba(255,255,255,0.25);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .btn-logout {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateX(5px);
         }
 
         .content {
             margin-left: 260px;
             padding: 30px;
         }
-
-        .card-stat {
-            border: none;
-            border-radius: 15px;
-            padding: 15px;
-        }
-
-        .activity-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-        }
-
-        .badge-success {
-            background-color: #28a745;
-        }
-
-        /* 🔥 Tambahan Efek Klik */
-        .card-click {
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .card-click:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        /* 🔥 Destinasi Card Modern */
-        .destinasi-card {
-            border-radius: 15px;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .destinasi-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
-        }
-
-        /* 🔥 Search Bar Rounded */
-        .input-group {
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        /* 🔥 Button Rounded */
-        .btn-primary {
-            border-radius: 10px;
-        }
-
     </style>
 </head>
 <body>
 
-<div class="sidebar p-3 text-center">
-    <img src="{{ asset('images/Logo.png') }}" alt="Logo" class="img-fluid mb-4" style="max-width: 150px;">
+@if(Auth::check())
 
+<div class="sidebar">
 
-    <a href="{{ route('dashboard') }}">
-        <i class="bi bi-house"></i> Halaman Utama
-    </a>
-
-    <a href="{{ route('destinasi.index') }}">
-        <i class="bi bi-geo-alt"></i> Destinasi Wisata
-    </a>
-
-    <a href="{{ route('rekomendasi.index') }}">
-        <i class="bi bi-star"></i> Rekomendasi
-    </a>
-
-    <a href="{{ route('users.index') }}">
-        <i class="bi bi-people"></i> Data Users
-    </a>
-
-    <a href="{{ route('transaksi.index') }}">
-        <i class="bi bi-cart"></i> Transaksi
-    </a>
-
-    <a href="{{ route('akun') }}">
-        <i class="bi bi-person"></i> Kelola Akun
-    </a>
-
-    <div class="mt-5">
-       <form action="{{ route('logout') }}" method="POST" class="d-inline">
-    @csrf
-    <button type="submit" class="btn btn-link text-white text-decoration-none p-0 ms-3">
-        <i class="bi bi-box-arrow-left"></i> Logout
-    </button>
-</form>
-
-        <a href="{{ route('pengaturan') }}">
-            <i class="bi bi-gear"></i> Pengaturan
-        </a>
+    <!-- Logo -->
+    <div class="sidebar-logo">
+        <img src="{{ asset('images/Logo.png') }}" alt="Logo">
     </div>
+
+    <!-- Menu -->
+    <div class="sidebar-menu">
+
+        <a href="{{ route('dashboard') }}">
+            <i class="bi bi-house"></i> Halaman Utama
+        </a>
+
+        <a href="{{ route('destinasi.index') }}">
+            <i class="bi bi-geo-alt"></i> Destinasi Wisata
+        </a>
+
+        {{-- hanya superadmin --}}
+        @if(auth()->user()->role == 'superadmin')
+        <a href="{{ route('rekomendasi.index') }}">
+            <i class="bi bi-star"></i> Rekomendasi
+        </a>
+        @endif
+
+        {{-- hanya superadmin --}}
+        @if(auth()->user()->role == 'superadmin')
+        <a href="{{ route('users.index') }}">
+            <i class="bi bi-people"></i> Kelola Users
+        </a>
+        @endif
+
+        <a href="{{ route('transaksi.index') }}">
+            <i class="bi bi-cart"></i> Transaksi
+        </a>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="sidebar-bottom">
+
+        {{-- admin --}}
+@if(auth()->user()->role == 'admin')
+<a href="{{ route('admin.pengaturan') }}">
+    <i class="bi bi-gear"></i> Pengaturan
+</a>
+@endif
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn-logout">
+                <i class="bi bi-box-arrow-left"></i> Logout
+            </button>
+        </form>
+
+{{-- superadmin --}}
+@if(auth()->user()->role == 'superadmin')
+<a href="{{ route('superadmin.pengaturan') }}">
+    <i class="bi bi-gear"></i> Pengaturan
+</a>
+@endif
+
+    </div>
+
 </div>
+
+@endif
 
 <div class="content">
     @yield('content')
