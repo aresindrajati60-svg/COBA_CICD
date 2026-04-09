@@ -18,7 +18,7 @@ RUN apk add --no-cache \
 
 # Install ekstensi PHP
 RUN docker-php-ext-install \
-    pdo_mysql \
+    pdo_postgres \
     mbstring \
     exif \
     pcntl \
