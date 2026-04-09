@@ -14,7 +14,8 @@ RUN apk add --no-cache \
     libpng-dev \
     libzip-dev \
     oniguruma-dev \
-    libxml2-dev
+    libxml2-dev \
+    postgresql-dev
 
 # Install ekstensi PHP
 RUN docker-php-ext-install \
